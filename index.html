@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Five game demos</title>
+<meta name="claude:search" content="Five small playable auto battler prototypes in one page, made for a phone held upright and played with one thumb. Pick a demo from the menu: catch creatures, grow fighting crops, run a creature ranch, fuse creatures together, or travel a branching route. Each run is short, with automatic battles, upgrades and quick restarts. Bright shapes and emoji on a dark ground.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Demos">
+<meta name="theme-color" content="#1d2a2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <main id="hub">
+    <h1>Which one is fun?</h1>
+    <div id="games"></div>
+    <p id="hubnote">Runs are saved on this phone.</p>
+  </main>
+  <section id="game" hidden>
+    <header id="hud"><button id="back" aria-label="Back to menu">✕</button><div id="pips"></div><div id="extra"></div><div id="hearts"></div><button id="snd" aria-label="Sound">🔇</button><button id="help" aria-label="Hints">?</button></header>
+    <div id="wrap"><canvas id="cv"></canvas><div id="banner" hidden></div><div id="toast" hidden></div></div>
+    <footer id="panel"><div id="info"></div><div id="row"><div id="spd"><button data-s="1">1×</button><button data-s="2">2×</button></div><button id="go">Fight</button></div></footer>
+    <div id="sheet" hidden></div>
+  </section>
+</div>
+<script src="src/core.js"></script>
+<script src="src/battle.js"></script>
+<script src="src/beasts.js"></script>
+<script src="src/stage.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/games/wild.js"></script>
+<script src="src/games/harvest.js"></script>
+<script src="src/games/ranch.js"></script>
+<script src="src/games/splice.js"></script>
+<script src="src/games/route.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
