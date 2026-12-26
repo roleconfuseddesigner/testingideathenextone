@@ -103,7 +103,7 @@
     reset() {
       this.v.clear(); this.parts.length = this.floats.length = this.fx.length = 0; this.b = null; this.net = null; this.links = null; this.zones = null;
       this.valid = () => true; this.canDrag = () => false; this.onDrop = this.onTap = this.onNet = null; this.locked = false; this.hot = null; this.drag = null;
-      this.benchLabel = null; this.slotDraw = null; this.sel = null; this.finish = null; this.over = null; this.trash = null;
+      this.benchDraw = this.canDrop = this.benchH = null; this.slotDraw = null; this.sel = null; this.finish = null; this.over = null; this.trash = null;
     }
     setup(o) { Object.assign(this, { benchN: 0, benchRows: 1, theme: null }, o); this.resize(); }
     resize() {

@@ -63,7 +63,7 @@
   LAB.games.push({
     id: 'splice', name: 'Splice', pitch: 'Keep two good ones, or gamble on one great one?', colour: '#2b7f8c', logic: L, face: L.build('whirl', ['boom'], 1, '#f07f3c'),
     theme: { page: '#123840', a: '#2f7c86', foe: '#7a4a5c', cell: 'rgba(255,255,255,.12)', bench: 'rgba(255,255,255,.1)', acc: '#ffb347' },
-    hints: [['🧬', 'Drag one creature onto another to fuse.'], ['🎲', 'One body survives, with an ability from each.'], ['⭐', 'Fusions are stronger, but you have fewer.']],
+    hints: [['🧬', 'Drag one creature onto another to fuse.'], ['🎲', 'One body survives, one ability from each.'], ['⭐', 'Fusions are stronger, but you have fewer.']],
     async run(ui) {
       const S = ui.stage, run = L.create(LAB.seed()); let quick, busy = false;
       S.setup({ benchN: BENCH, benchRows: 1, theme: this.theme });

@@ -68,7 +68,7 @@
   LAB.games.push({
     id: 'route', name: 'Long Route', pitch: 'Take the safe path, or the one you need?', colour: '#4e6fa8', logic: L, face: B.zipkit,
     theme: { page: '#26324a', acc: '#ffd23f' },
-    hints: [['🗺️', 'Pick a path. ☠️ is harder, with better recruits.'], ['❤️‍🩹', 'Wounds last. Camp ⛺ or rest to heal.'], ['4️⃣', 'Only four can travel. Choose who goes.']],
+    hints: [['🗺️', 'Pick a path. ☠️ = harder, better recruits.'], ['❤️‍🩹', 'Wounds last. Camp ⛺ or rest to heal.'], ['4️⃣', 'Only four can travel. Choose who goes.']],
     async run(ui) {
       const S = ui.stage, run = L.create(LAB.seed()), root = document.documentElement.style; let quick, node = null;
       const themed = n => ({ a: HAB[n.hab].a, foe: HAB[n.hab].foe, cell: 'rgba(255,255,255,.14)', bench: '#0000' });
@@ -88,7 +88,7 @@
       // The map: your next few steps, with details of the one you tap.
       const choose = () => new Promise(res => {
         const s = document.getElementById('sheet'); s.className = 'map'; s.innerHTML = ''; s.onclick = null; s.hidden = false; const can = L.next(run); let sel = can[0];
-        const y0 = run.at ? run.at.y : -1, H = LAB.clamp(s.clientHeight - (run.row ? 306 : 332), 176, 330), rows = [1, 2, 3, 4].map(k => y0 + k).filter(y => y < ROWS), step = H / 4, px = c => 17 + c * 33, py = y => H - (y - y0 - 0.45) * step;
+        const y0 = run.at ? run.at.y : -1, H = LAB.clamp(s.clientHeight - (run.row ? 306 : 332), 176, 330), show = LAB.clamp(Math.floor(H / 62), 2, 4), rows = [1, 2, 3, 4].slice(0, show).map(k => y0 + k).filter(y => y < ROWS), step = H / show, px = c => 17 + c * 33, py = y => H - (y - y0 - 0.45) * step;
         const m = document.createElement('div'); m.className = 'chart'; m.style.height = H + 'px';
         const line = (x1, y1, x2, y2, on) => `<line x1="${x1}%" y1="${y1}" x2="${x2}%" y2="${y2}" stroke="${on ? '#ffd23f' : '#ffffff44'}" stroke-width="${on ? 5 : 3}" stroke-dasharray="${on ? '' : '3 8'}" stroke-linecap="round"/>`;
         const draw = () => {
