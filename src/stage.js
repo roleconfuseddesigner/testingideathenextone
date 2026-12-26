@@ -326,7 +326,8 @@
         g.fillStyle = 'rgba(18,16,28,.7)'; g.fillRect(bx - 1.5, by - 1.5, w + 3, h + 3); g.fillStyle = team ? '#ff5b5b' : '#5be37d'; g.fillRect(bx, by, w * clamp(frac, 0, 1), h);
         if (u && u.shield > 0) { g.fillStyle = '#c9f2ff'; g.fillRect(bx, by - 1, w * Math.min(1, u.shield / u.max), 3.5); }
       }
-      if (c.lv > 1 && !c.mini) { g.font = `800 ${Math.max(11, C * 0.21)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = 'rgba(20,16,28,.8)'; const s = '★'.repeat(c.lv - 1); g.strokeText(s, x, y + r * 1.08); g.fillStyle = '#ffd23f'; g.fillText(s, x, y + r * 1.08); }
+      const st = c.stars ?? c.lv - 1;
+      if (st > 0 && !c.mini) { g.font = `800 ${Math.max(11, C * 0.21)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = 'rgba(20,16,28,.8)'; const s = st > 4 ? '★' + st : '★'.repeat(st); g.strokeText(s, x, y + r * 1.08); g.fillStyle = '#ffd23f'; g.fillText(s, x, y + r * 1.08); }
       if (!u && v.top) drawEm(g, v.top, x + r * 0.85, y - r * 0.95, C * 0.32);
       if (!u && v.pips) { const [n, m, col] = v.pips, pw = Math.min(11, this.benchW / (m + 1)); for (let i = 0; i < m; i++) { g.fillStyle = i < n ? col : 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(x + (i - (m - 1) / 2) * pw, y + r * 1.42, 4, 0, TAU); g.fill(); } }
       if (!u && v.badge) { g.font = `800 ${Math.max(12, C * 0.2)}px ${FONT}`; const tw = g.measureText(v.badge).width + 12, by = y + r * 1.28; g.fillStyle = 'rgba(18,16,28,.82)'; g.beginPath(); g.moveTo(x - tw / 2 + 9, by - 9); g.arcTo(x + tw / 2, by - 9, x + tw / 2, by + 9, 9); g.arcTo(x + tw / 2, by + 9, x - tw / 2, by + 9, 9); g.arcTo(x - tw / 2, by + 9, x - tw / 2, by - 9, 9); g.arcTo(x - tw / 2, by - 9, x + tw / 2, by - 9, 9); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(v.badge, x, by + 0.5); }

@@ -72,7 +72,7 @@
       s.onclick = e => { if (e.target === s) done(-1); };
       const k = c.tmp || {}, hp = c.hp * c.hpM * LAB.LVH[c.lv] * (k.hp || 1), atk = c.atk * c.atkM * LAB.LVA[c.lv] * c.rate * c.rateM * (c.multi || 1) * (k.atk || 1) * (k.rate || 1), d = document.createElement('div');
       d.className = 'card'; d.append(ui.pic(c));
-      d.insertAdjacentHTML('beforeend', `<div><b>${c.name}${c.lv > 1 ? ' ' + '★'.repeat(c.lv - 1) : ''}</b>${c.abs.map(a => `<span>${LAB.AB[a].em} ${LAB.AB[a].line}</span>`).join('')}${note ? `<span>${note}</span>` : ''}<div class="bars">❤️<s><i style="width:${Math.min(100, Math.sqrt(hp / 1200) * 100)}%;background:#4ccb6d"></i></s>⚔️<s><i style="width:${Math.min(100, Math.sqrt(atk / 130) * 100)}%"></i></s></div></div>`);
+      d.insertAdjacentHTML('beforeend', `<div><b>${c.name}${(c.stars ?? c.lv - 1) > 0 ? ' ' + '★'.repeat(c.stars ?? c.lv - 1) : ''}</b>${c.trait ? `<span>${c.trait}</span>` : ''}${c.abs.map(a => `<span>${LAB.AB[a].em} ${LAB.AB[a].line}</span>`).join('')}${note ? `<span>${note}</span>` : ''}<div class="bars">❤️<s><i style="width:${Math.min(100, Math.sqrt(hp / 1200) * 100)}%;background:#4ccb6d"></i></s>⚔️<s><i style="width:${Math.min(100, Math.sqrt(atk / 130) * 100)}%"></i></s></div></div>`);
       s.append(d);
       if (btns.length) { const w = document.createElement('div'); w.className = 'btns'; btns.forEach((t, i) => { const b = document.createElement('button'); b.className = 'btn' + (i ? ' q' : ''); b.textContent = t; b.onclick = () => done(i); w.append(b); }); s.append(w); }
     }));
