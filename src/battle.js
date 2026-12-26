@@ -1,7 +1,7 @@
 // The automatic battle. Pure simulation: it knows nothing about drawing.
 // It pushes events that the stage turns into movement, numbers and sparks.
 (function () {
-  const DT = 1 / 30, HEAT = 13, CAP = 32;
+  const DT = 1 / 30, HEAT = 15, CAP = 34;
   const W = 5, H = 6.4;
   LAB.ARENA = { W, H, DT };
   // Board cells: 5 columns, 3 rows a side. Your row 0 is the front. Their row 2 is the front.
@@ -26,7 +26,7 @@
     emit(e) { if (!this.quiet) this.ev.push(e); }
     add(c, team, x, y) {
       const F = this.field, t = c.tmp || {};
-      const max = c.hp * c.hpM * LAB.LVH[c.lv] * (t.hp || 1);
+      const max = 1.28 * c.hp * c.hpM * LAB.LVH[c.lv] * (t.hp || 1);   // 1.28 sets the pace: most fights land between 8 and 18 seconds
       const u = {
         id: this.nid++, c, team, x, y, r: c.r * (1 + 0.14 * (c.lv - 1)), max, hp: max * (team ? 1 : (c.hpFrac ?? 1)),
         atk: c.atk * c.atkM * LAB.LVA[c.lv] * (t.atk || 1), rate: c.rate * c.rateM * (t.rate || 1) * (F.rate || 1),
@@ -64,7 +64,7 @@
       this.emit({ t: 'heal', u, d: h });
     }
     hurt(a, t, d, kind) {
-      if (t.dead || d <= 0) return;
+      if (t.dead || t.bang || d <= 0) return;
       d *= this.heat;
       if (t.team === 0 && kind === 'thorn') this.selfThorn += d;
       if (t.team === 0 && kind === 'poison') this.poisonIn += d;
@@ -122,10 +122,9 @@
       if (t.ab.boom) {
         this.emit({ t: 'boom', x: t.x, y: t.y });
         const hit = this.enemies(t).filter(v => Math.hypot(v.x - t.x, v.y - t.y) < 1.7);
-        const again = t.ab.rebirth && !t.reborn;
-        if (!again) t.dead = true;
-        for (const v of hit) { this.hurt(t, v, t.max * 0.34, 'boom'); }
-        t.dead = false;
+        t.bang = true;   // nothing can touch it mid-explosion, so two bombs cannot set each other off forever
+        for (const v of hit) this.hurt(t, v, t.max * 0.34, 'boom');
+        t.bang = false;
       }
       if (t.ab.rebirth && !t.reborn) {
         t.reborn = true; t.hp = t.max * 0.5; t.stun = 0.5; t.pois = 0; this.emit({ t: 'rebirth', u: t }); return;

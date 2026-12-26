@@ -171,7 +171,9 @@
 
     merge(uids, at, done) {
       for (const id of uids) { const v = this.v.get(id); if (v) { v.zone = null; v.merging = true; v.tx = at.x; v.ty = at.y; v.gone = false; } }
+      const run = LAB.ui.tok;
       setTimeout(() => {
+        if (run !== LAB.ui.tok) return;   // the player left mid-merge
         for (const id of uids) this.v.delete(id);
         this.ringFx(at.x, at.y, '#ffd23f', this.cell * 1.7, 0.5, 10); this.ringFx(at.x, at.y, '#ffffff', this.cell, 0.3, 6);
         this.burst(at.x, at.y, '#ffd23f', 26, 260, 7); this.bump(9); this.freeze = 0.05; LAB.sfx?.('merge'); done && done();

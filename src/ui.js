@@ -50,7 +50,7 @@
 
   ui.pic = function (c, size = 62) { const k = document.createElement('canvas'); k.width = k.height = size * 3; const g = k.getContext('2d'); g.scale(3, 3); LAB.critter(g, c, size / 2, size * (c.ear ? 0.6 : 0.54), size * (c.ear ? 0.29 : 0.32), { dir: 0 }); return k; };
   const sheet = (soft) => { const s = $('sheet'); s.className = soft ? 'soft' : ''; s.innerHTML = ''; s.onclick = null; s.hidden = false; return s; };
-  ui.close = () => { $('sheet').hidden = true; };
+  ui.close = () => { $('sheet').hidden = true; $('tips').hidden = true; };
 
   // Pick one of up to four big cards. Returns its index, or -1 for skip.
   ui.cards = function ({ title, sub, cards, skip }) {
@@ -77,7 +77,7 @@
       if (btns.length) { const w = document.createElement('div'); w.className = 'btns'; btns.forEach((t, i) => { const b = document.createElement('button'); b.className = 'btn' + (i ? ' q' : ''); b.textContent = t; b.onclick = () => done(i); w.append(b); }); s.append(w); }
     }));
   };
-  ui.hints = function () { const s = sheet(true); s.onclick = () => ui.close(); s.innerHTML = `<h2>${LAB.cur.name}</h2>` + LAB.cur.hints.map(([e, t]) => `<div class="card"><i>${e}</i><b>${t}</b></div>`).join('') + '<button class="btn q" style="flex:none">Close</button>'; };
+  ui.hints = function () { const s = $('tips'); s.hidden = false; s.onclick = () => { s.hidden = true; }; s.innerHTML = `<h2>${LAB.cur.name}</h2>` + LAB.cur.hints.map(([e, t]) => `<div class="card"><i>${e}</i><b>${t}</b></div>`).join('') + '<button class="btn q" style="flex:none">Close</button>'; };
   ui.hintRow = () => `<div class="hint">${LAB.cur.hints.map(([e, t]) => `<span>${e} ${t}</span>`).join('')}</div>`;
 
   // Plays a battle on the canvas and waits for it to finish.
