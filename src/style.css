@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-actio
 #banner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
 #banner b{font-size:46px;font-weight:900;line-height:1;text-shadow:0 5px 0 #0006,0 0 24px #0008;animation:slam .28s cubic-bezier(.2,1.6,.4,1)}#banner span{margin-top:10px;background:#14121ce0;padding:7px 14px;border-radius:14px;font-size:17px;max-width:90%}
 @keyframes slam{from{transform:scale(2.4);opacity:0}}
-#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#14121cf0;border-radius:14px;padding:8px 14px;pointer-events:none;font-size:15px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:3}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#14121cf0;border-radius:14px;padding:8px 14px;pointer-events:none;font-size:15px;width:max-content;max-width:94%;text-align:center;z-index:3}
 #sheet{position:absolute;inset:0;background:#0d0c14b8;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;gap:10px;z-index:5;animation:fade .14s}
 #sheet.soft{background:#0d0c1466}
 @keyframes fade{from{opacity:0}}

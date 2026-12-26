@@ -305,6 +305,7 @@
       if (!live) { g.fillStyle = '#fff27a'; g.beginPath(); g.arc(x, y - r, 14, 0, TAU); g.fill(); drawEm(g, '🥅', x, y - r, 17); }
     }
     drawView(g, v, C) {
+      if (this.b && v.zone === 'bench' && !v.bu) return;
       const u = v.bu, c = v.c, team = u ? u.team : v.zone === 'foe' ? 1 : 0;
       let r = (u ? u.r : c.r * (1 + 0.14 * (c.lv - 1))) * C * v.scale * Math.max(0.01, v.s);
       if (v.zone === 'bench' && !u) r = Math.min(r, this.benchCell * 0.33);
