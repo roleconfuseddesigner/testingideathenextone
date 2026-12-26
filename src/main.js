@@ -25,5 +25,6 @@
     }
   };
   ui.init(); LAB.showHub();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Some hosts (such as a sandboxed frame) refuse this outright. The game plays on without it.
+  try { if (location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) {}
 })();
